@@ -1,0 +1,13 @@
+services:
+  flatpak-repo:
+    build: .
+    image: napture-flatpak-repo:latest
+    container_name: napture-flatpak-repo
+    restart: unless-stopped
+    volumes:
+      # Built by scripts/build-repo.sh. Served at /repo/.
+      - ./repo:/usr/share/nginx/html/repo:ro
+    ports:
+      # Publish on loopback only. cloudflared (or your proxy) points here for
+      # flatpak.napture.xyz; the container listens on 80.
+      - "127.0.0.1:${HOST_PORT:-8792}:80"

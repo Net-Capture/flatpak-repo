@@ -1,0 +1,10 @@
+# Built OSTree repository and intermediate build files.
+/repo/
+/build/
+/.flatpak-builder/
+
+# Flatpak signing key. Back this up separately; never commit it.
+/keys/
+
+# Local settings.
+.env
