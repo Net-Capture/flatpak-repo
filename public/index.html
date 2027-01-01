@@ -48,7 +48,9 @@
     .links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 20px; font-size: 14px; }
     a { color: #8cc8ff; }
     a:hover { color: #b7ddff; }
-    footer { margin-top: 32px; font-size: 13px; color: #778291; }
+    details.card > summary { cursor: pointer; }
+    details.card > summary h2 { display: inline; margin: 0; }
+    details.card[open] > summary { margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -62,13 +64,19 @@
     <p>Add the official Napture repository once, then install Napture from Flatpak. Flatpak handles future updates for you.</p>
 
     <section class="card">
-      <h2>Install</h2>
+      <h2>Add repository</h2>
+      <p><a href="napture.flatpakrepo">Add Flatpak repository</a></p>
       <pre><code>flatpak remote-add --if-not-exists napture https://flatpak.napture.xyz/napture.flatpakrepo
 flatpak install napture xyz.napture.Napture</code></pre>
     </section>
 
     <section class="card">
-      <h2>Beta channel</h2>
+      <h2>Update</h2>
+      <pre><code>flatpak update xyz.napture.Napture</code></pre>
+    </section>
+
+    <details class="card">
+      <summary><h2>Beta channel</h2></summary>
       <p>Install the beta branch to get beta builds instead of stable builds. Flatpak keeps updates on the branch you install, so <code>flatpak update</code> keeps getting beta builds.</p>
       <pre><code>flatpak install napture xyz.napture.Napture//beta</code></pre>
       <p>If stable is already installed, remove it first so beta replaces it:</p>
@@ -77,12 +85,16 @@ flatpak install napture xyz.napture.Napture//beta</code></pre>
       <p>To return to stable:</p>
       <pre><code>flatpak uninstall xyz.napture.Napture//beta
 flatpak install napture xyz.napture.Napture//stable</code></pre>
-    </section>
+    </details>
 
-    <section class="card">
-      <h2>Update</h2>
-      <pre><code>flatpak update xyz.napture.Napture</code></pre>
-    </section>
+    <details class="card">
+      <summary><h2>Individual files</h2></summary>
+      <p>Pick the file you need on the Napture downloads page.</p>
+      <div class="links">
+        <a href="https://napture.xyz/versions.html">Flatpak package (.flatpak)</a>
+        <a href="https://napture.xyz/versions.html">All downloads</a>
+      </div>
+    </details>
 
     <div class="links">
       <a href="napture.flatpakrepo">Repository file</a>
@@ -91,8 +103,6 @@ flatpak install napture xyz.napture.Napture//stable</code></pre>
       <a href="https://github.com/Net-Capture/browser">Source code</a>
       <a href="https://report.napture.xyz/">Report an issue</a>
     </div>
-
-    <footer>Official Flatpak builds of the Napture browser. Updates come from Flatpak.</footer>
   </main>
 </body>
 </html>
