@@ -68,6 +68,18 @@ flatpak install napture xyz.napture.Napture</code></pre>
     </section>
 
     <section class="card">
+      <h2>Beta channel</h2>
+      <p>Install the beta branch to get beta builds instead of stable builds. Flatpak keeps updates on the branch you install, so <code>flatpak update</code> keeps getting beta builds.</p>
+      <pre><code>flatpak install napture xyz.napture.Napture//beta</code></pre>
+      <p>If stable is already installed, remove it first so beta replaces it:</p>
+      <pre><code>flatpak uninstall xyz.napture.Napture//stable
+flatpak install napture xyz.napture.Napture//beta</code></pre>
+      <p>To return to stable:</p>
+      <pre><code>flatpak uninstall xyz.napture.Napture//beta
+flatpak install napture xyz.napture.Napture//stable</code></pre>
+    </section>
+
+    <section class="card">
       <h2>Update</h2>
       <pre><code>flatpak update xyz.napture.Napture</code></pre>
     </section>

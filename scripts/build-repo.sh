@@ -25,18 +25,23 @@ require_cmd base64 "Install coreutils first."
 [ -f "$BROWSER_DIR/package.json" ] || die "browser package.json not found at $BROWSER_DIR"
 
 ARCH="${ARCH:-$(flatpak --default-arch)}"
+BRANCH="${BRANCH:-stable}"
+case "$BRANCH" in
+  stable|beta) ;;
+  *) die "unknown branch: $BRANCH (expected stable or beta)" ;;
+esac
 VERSION="$(node -p "require(process.argv[1]).version" "$BROWSER_DIR/package.json")"
 
 load_key
 mkdir -p "$REPO_DIR" "$BUILD_DIR" "$PUBLIC_DIR" "$REPO_ROOT/.flatpak-builder"
 export_public_key
 
-printf 'Building xyz.napture.Napture %s for %s (branch stable)...\n' "$VERSION" "$ARCH"
+printf 'Building xyz.napture.Napture %s for %s (branch %s)...\n' "$VERSION" "$ARCH" "$BRANCH"
 flatpak-builder \
   --force-clean \
   --arch="$ARCH" \
   --repo="$REPO_DIR" \
-  --default-branch=stable \
+  --default-branch="$BRANCH" \
   --gpg-sign="$KEY_ID" \
   --gpg-homedir="$GNUPGHOME" \
   --state-dir="$REPO_ROOT/.flatpak-builder" \
@@ -61,4 +66,4 @@ flatpak build-update-repo \
 write_flatpakrepo
 
 printf '\nRepository updated: %s\n' "$REPO_DIR"
-printf 'Ref: app/xyz.napture.Napture/%s/stable\n' "$ARCH"
+printf 'Ref: app/xyz.napture.Napture/%s/%s\n' "$ARCH" "$BRANCH"
