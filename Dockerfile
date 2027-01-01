@@ -1,10 +1,9 @@
-# Napture Flatpak repository. Plain nginx serves the landing page and OSTree repo.
+# Napture Flatpak repository. nginx serves the landing page and OSTree repo.
 FROM nginx:1.27-alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY public /usr/share/nginx/html
 
-VOLUME ["/usr/share/nginx/html/repo"]
+VOLUME ["/srv/public", "/srv/repo"]
 EXPOSE 80
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \

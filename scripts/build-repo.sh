@@ -62,7 +62,3 @@ write_flatpakrepo
 
 printf '\nRepository updated: %s\n' "$REPO_DIR"
 printf 'Ref: app/xyz.napture.Napture/%s/stable\n' "$ARCH"
-printf 'Test locally with:\n'
-printf '  ./scripts/serve-local.sh\n'
-printf '  flatpak remote-add --user --if-not-exists napture http://127.0.0.1:8792/napture.flatpakrepo\n'
-printf '  flatpak install --user napture xyz.napture.Napture\n'
