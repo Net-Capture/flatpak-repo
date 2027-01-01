@@ -5,7 +5,7 @@ services:
     container_name: napture-flatpak-repo
     restart: unless-stopped
     volumes:
-      - ./public:/srv/public:ro
-      - ./repo:/srv/repo:ro
+      - ./public:/srv/public:ro,z
+      - ./repo:/srv/repo:ro,z
     ports:
       - "127.0.0.1:${HOST_PORT:-8792}:80"
