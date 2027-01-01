@@ -4,8 +4,26 @@ services:
     image: napture-flatpak-repo:latest
     container_name: napture-flatpak-repo
     restart: unless-stopped
+    depends_on:
+      - publisher
     volumes:
       - ./public:/srv/public:ro,z
       - ./repo:/srv/repo:ro,z
     ports:
       - "127.0.0.1:${HOST_PORT:-8792}:80"
+
+  publisher:
+    build:
+      context: .
+      dockerfile: publisher/Dockerfile
+    image: napture-flatpak-publisher:latest
+    container_name: napture-flatpak-publisher
+    restart: unless-stopped
+    environment:
+      PUBLISH_TOKEN: ${PUBLISH_TOKEN:?set PUBLISH_TOKEN in .env}
+      PORT: 8793
+      REPO_DIR: /srv/repo
+      KEY_DIR: /keys
+    volumes:
+      - ./repo:/srv/repo:z
+      - ./keys:/keys:ro,z
